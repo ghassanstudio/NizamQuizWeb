@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080D1A">
+  <meta name="description" content="اختبارات النظام المحاسبي الموحد: 100 سؤال اختيار من متعدد مع تصحيح فوري وشرح ومرجع لكل إجابة، ومراجعة للأخطاء وحفظ محلي للتقدم. تطوير غسان عبد الخالق.">
+  <title>اختبارات النظام المحاسبي الموحد</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" focusable="false">
+            <use href="#logo-book"></use>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>اختبارات النظام المحاسبي الموحد</h1>
+          <p>غسان عبد الخالق</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-button" type="button" aria-label="تبديل المظهر">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-theme"></use></svg>
+        </button>
+        <button id="aboutButton" class="icon-button" type="button" aria-label="حول التطبيق">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-info"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ================= الرئيسية ================= -->
+      <section id="screen-home" class="screen" aria-labelledby="homeTitle">
+        <div class="hero card">
+          <div class="hero-badge">
+            <svg class="icon small" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-book"></use></svg>
+            <span>بنك أسئلة معتمد • 100 سؤال</span>
+          </div>
+          <h2 id="homeTitle" class="hero-title">النظام المحاسبي الموحد</h2>
+          <p class="hero-subtitle">
+            اختبر فهمك للقيود والمعالجات المحاسبية مع تصحيح فوري، شرح معتمد لكل إجابة،
+            ومراجعة شاملة للأخطاء.
+          </p>
+          <div class="hero-chips">
+            <span class="chip">100 سؤال</span>
+            <span class="chip">4 اختيارات</span>
+            <span class="chip">شرح كامل</span>
+          </div>
+        </div>
+
+        <div id="resumeCard" class="card resume-card" hidden>
+          <div class="resume-head">
+            <svg class="icon small" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-star"></use></svg>
+            <strong>لديك اختبار محفوظ</strong>
+          </div>
+          <p id="resumeText" class="muted small"></p>
+          <div class="progress-track slim"><div id="resumeBar" class="progress-fill"></div></div>
+          <button id="resumeButton" class="button primary block" type="button">متابعة الاختبار</button>
+        </div>
+
+        <button id="startButton" class="button primary block big" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-play"></use></svg>
+          <span id="startButtonLabel">ابدأ الاختبار الآن</span>
+        </button>
+
+        <div class="quick-actions">
+          <button id="reviewButton" class="quick-card" type="button">
+            <span class="quick-top">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check-list"></use></svg>
+              <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </span>
+            <strong>مراجعة الأخطاء</strong>
+            <span id="reviewSubtitle" class="muted small">لا توجد أخطاء بعد</span>
+          </button>
+          <button id="aboutQuick" class="quick-card" type="button">
+            <span class="quick-top">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-info"></use></svg>
+              <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </span>
+            <strong>حول التطبيق</strong>
+            <span class="muted small">المصادر والمحتوى</span>
+          </button>
+        </div>
+
+        <h3 class="section-title">
+          <svg class="icon small" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chart"></use></svg>
+          سجل التقدم
+        </h3>
+        <div class="card stats-card">
+          <div class="stat">
+            <span id="statAttempts" class="stat-value">0</span>
+            <span class="stat-label">المحاولات</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span id="statBest" class="stat-value">—</span>
+            <span class="stat-label">أفضل نتيجة</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span id="statLast" class="stat-value">—</span>
+            <span class="stat-label">آخر نتيجة</span>
+          </div>
+        </div>
+
+        <h3 class="section-title">
+          <svg class="icon small" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-shuffle"></use></svg>
+          الإعدادات
+        </h3>
+        <div class="card settings-card">
+          <div class="setting-row">
+            <span class="setting-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-shuffle"></use></svg></span>
+            <div class="setting-text">
+              <strong>خلط الأسئلة والخيارات</strong>
+              <span id="shuffleHint" class="muted small">مفعّل في كل اختبار جديد</span>
+            </div>
+            <label class="switch">
+              <input id="shuffleToggle" type="checkbox" checked>
+              <span class="switch-track" aria-hidden="true"></span>
+              <span class="sr-only">خلط الأسئلة والخيارات</span>
+            </label>
+          </div>
+          <div class="divider" aria-hidden="true"></div>
+          <button id="themeRow" class="setting-row as-button" type="button">
+            <span class="setting-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-theme"></use></svg></span>
+            <div class="setting-text">
+              <strong>المظهر</strong>
+              <span id="themeLabel" class="muted small">مظهر النظام</span>
+            </div>
+            <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+          </button>
+          <div class="divider" aria-hidden="true"></div>
+          <button id="aboutRow" class="setting-row as-button" type="button">
+            <span class="setting-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-info"></use></svg></span>
+            <div class="setting-text">
+              <strong>حول التطبيق والمصادر</strong>
+              <span class="muted small">تطوير: غسان عبد الخالق</span>
+            </div>
+            <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+          </button>
+        </div>
+
+        <footer class="app-footer">
+          <div class="footer-line" aria-hidden="true">
+            <span></span>
+            <svg class="icon small" viewBox="0 0 24 24"><use href="#icon-trophy"></use></svg>
+            <span></span>
+          </div>
+          <strong>غسان عبد الخالق</strong>
+          <span class="muted small">يعمل بالكامل دون إنترنت • بلا حسابات أو إعلانات</span>
+        </footer>
+      </section>
+
+      <!-- ================= الاختبار ================= -->
+      <section id="screen-quiz" class="screen quiz-screen" aria-labelledby="quizTitle" hidden>
+        <div class="quiz-topbar">
+          <button id="exitQuizButton" class="icon-button" type="button" aria-label="الخروج من الاختبار">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"></use></svg>
+          </button>
+          <div class="quiz-topbar-title">
+            <strong id="quizTitle">اختبار النظام المحاسبي</strong>
+            <span id="quizCounter" class="muted small">السؤال 1 من 100</span>
+          </div>
+          <span class="score-pill">
+            <svg class="icon small" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-star"></use></svg>
+            <span id="quizScore">0</span>
+          </span>
+        </div>
+
+        <div class="quiz-progress">
+          <div class="quiz-progress-text">
+            <span id="quizProgressLabel">السؤال 1 من 100</span>
+            <span id="quizProgressPercent">1%</span>
+          </div>
+          <div class="progress-track"><div id="quizProgressBar" class="progress-fill"></div></div>
+        </div>
+
+        <div class="quiz-body">
+          <article class="card question-card" aria-live="polite">
+            <div class="question-meta">
+              <span id="questionNumber" class="pill">السؤال 1</span>
+              <span id="questionSection" class="muted small ellipsis"></span>
+            </div>
+            <p id="questionText" class="question-text"></p>
+          </article>
+
+          <div id="optionsList" class="options" role="group" aria-label="الخيارات"></div>
+
+          <aside id="explanationCard" class="explanation" hidden>
+            <div class="explanation-head">
+              <span id="explanationIcon" class="explanation-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><use href="#icon-check"></use></svg>
+              </span>
+              <strong id="explanationTitle">إجابة صحيحة</strong>
+            </div>
+            <div id="correctAnswerBox" class="correct-answer" hidden>
+              <span class="muted small">الإجابة الصحيحة</span>
+              <p id="correctAnswerText"></p>
+            </div>
+            <div class="divider" aria-hidden="true"></div>
+            <div class="explanation-label">
+              <svg class="icon small" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bulb"></use></svg>
+              الشرح
+            </div>
+            <p id="explanationText" class="explanation-text"></p>
+            <div class="reference">
+              <svg class="icon small" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-book"></use></svg>
+              <span id="referenceText"></span>
+            </div>
+          </aside>
+
+          <button id="nextButton" class="button primary block" type="button" disabled>
+            <span id="nextButtonLabel">السؤال التالي</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+          </button>
+
+          <p class="signature muted small">تطوير: غسان عبد الخالق</p>
+        </div>
+      </section>
+
+      <!-- ================= النتيجة ================= -->
+      <section id="screen-result" class="screen result-screen" aria-labelledby="resultTitle" hidden>
+        <div class="screen-topbar">
+          <button id="resultHomeButton" class="icon-button" type="button" aria-label="الرئيسية">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-home"></use></svg>
+          </button>
+          <strong>نتيجة الاختبار</strong>
+        </div>
+
+        <div class="result-content">
+          <span class="result-badge" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><use href="#icon-trophy"></use></svg>
+          </span>
+          <h2 id="resultTitle" class="result-title"></h2>
+          <p id="resultMessage" class="muted result-message"></p>
+
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+              <circle id="ringValue" class="ring-value" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="ring-center">
+              <strong id="resultPercent">0%</strong>
+              <span id="resultScore" class="muted small">0 من 100</span>
+            </div>
+          </div>
+
+          <div class="card result-stats">
+            <div class="stat">
+              <span id="resultCorrect" class="stat-value correct">0</span>
+              <span class="stat-label">إجابات صحيحة</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat">
+              <span id="resultWrong" class="stat-value wrong">0</span>
+              <span class="stat-label">إجابات خاطئة</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat">
+              <span id="resultBest" class="stat-value">0%</span>
+              <span class="stat-label">أفضل نتيجة</span>
+            </div>
+          </div>
+
+          <p id="resultAttempts" class="muted small"></p>
+
+          <button id="reviewMistakesButton" class="button primary block" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check-list"></use></svg>
+            <span id="reviewMistakesLabel">مراجعة الأخطاء</span>
+          </button>
+
+          <button id="retakeAllButton" class="button outline block" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-refresh"></use></svg>
+            إعادة الاختبار كاملاً
+          </button>
+
+          <button id="resultHomeLink" class="link-button" type="button">العودة إلى الرئيسية</button>
+
+          <p class="signature muted small">
+            <svg class="icon small" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-star"></use></svg>
+            تطوير: غسان عبد الخالق
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= مراجعة الأخطاء ================= -->
+      <section id="screen-review" class="screen review-screen" aria-labelledby="reviewTitle" hidden>
+        <div class="screen-topbar">
+          <button id="reviewBackButton" class="icon-button" type="button" aria-label="رجوع">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-back"></use></svg>
+          </button>
+          <div class="screen-topbar-title">
+            <strong id="reviewTitle">مراجعة الأخطاء</strong>
+            <span id="reviewCountLabel" class="muted small">لا توجد أخطاء مسجلة</span>
+          </div>
+          <span class="score-pill">
+            <svg class="icon small" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check-list"></use></svg>
+            <span id="reviewCountPill">0</span>
+          </span>
+        </div>
+
+        <div id="reviewIntro" class="review-intro">
+          <p class="muted small">
+            راجع كل خطأ مع شرحه ومرجعه من الكتاب، ثم أعد اختبار الأسئلة الخاطئة فقط
+            لتثبيت الفهم.
+          </p>
+        </div>
+
+        <div id="reviewList" class="review-list"></div>
+
+        <div id="reviewActions" class="review-actions" hidden>
+          <button id="retakeMistakesButton" class="button primary block" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-refresh"></use></svg>
+            <span id="retakeMistakesLabel">إعادة اختبار الأخطاء</span>
+          </button>
+          <p class="muted small center">ستبدأ محاولة جديدة بهذه الأسئلة فقط، بنفس إعدادات الخلط الحالية.</p>
+        </div>
+
+        <div id="reviewEmpty" class="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><use href="#icon-trophy"></use></svg>
+          </span>
+          <h2>لا توجد أخطاء مسجلة</h2>
+          <p class="muted">أكمل اختباراً أولاً لتظهر هنا الأسئلة التي تحتاج إلى مراجعة مع شرحها ومرجعها.</p>
+          <button id="reviewEmptyHome" class="button primary" type="button">العودة إلى الرئيسية</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= نافذة حول التطبيق ================= -->
+  <dialog id="aboutDialog" class="dialog" aria-labelledby="aboutTitle">
+    <div class="dialog-logo" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><use href="#logo-book"></use></svg>
+    </div>
+    <h2 id="aboutTitle">اختبارات النظام المحاسبي الموحد</h2>
+    <p class="muted small center">وفق النظام المحاسبي الموحد ومعايير التقارير المالية الدولية</p>
+    <div class="divider" aria-hidden="true"></div>
+    <p class="about-developer">تطوير: غسان عبد الخالق</p>
+    <p class="muted small center">الإصدار 1.0</p>
+    <p class="about-description">
+      تطبيق عربي تفاعلي لاختبار النظام المحاسبي الموحد، يضم 100 سؤال اختيار من متعدد
+      مع تصحيح فوري وشرح للإجابة ومراجعة للأخطاء وحفظ محلي للتقدم. يعمل بالكامل
+      دون إنترنت، ولا يتطلب حساباً أو خادماً.
+    </p>
+    <div class="about-source">
+      المصادر: ملف الأسئلة الرسمي (100 سؤال) والكتاب المنهجي للنظام المحاسبي الموحد.
+      المرجع الحاكم عند التعارض هو الكتاب.
+    </div>
+    <button id="aboutClose" class="button primary block" type="button">حسناً</button>
+  </dialog>
+
+  <!-- ================= نافذة تأكيد الاختبار الجديد ================= -->
+  <dialog id="newQuizDialog" class="dialog" aria-labelledby="newQuizTitle">
+    <div class="dialog-logo" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><use href="#logo-book"></use></svg>
+    </div>
+    <h2 id="newQuizTitle">بدء اختبار جديد؟</h2>
+    <p class="muted center">
+      لديك اختبار محفوظ لم يكتمل. بدء اختبار جديد سيستبدل التقدم المحفوظ.
+    </p>
+    <div class="dialog-actions">
+      <button id="newQuizConfirm" class="button primary" type="button">بدء اختبار جديد</button>
+      <button id="newQuizCancel" class="button ghost" type="button">إلغاء</button>
+    </div>
+  </dialog>
+
+  <!-- ================= نافذة الخروج من الاختبار ================= -->
+  <dialog id="exitDialog" class="dialog" aria-labelledby="exitTitle">
+    <h2 id="exitTitle">الخروج من الاختبار؟</h2>
+    <p class="muted center">
+      سيُحفظ تقدمك تلقائياً، ويمكنك متابعة الاختبار لاحقاً من الشاشة الرئيسية.
+    </p>
+    <div class="dialog-actions">
+      <button id="exitConfirm" class="button primary" type="button">الخروج</button>
+      <button id="exitCancel" class="button ghost" type="button">متابعة الاختبار</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ================= الرموز ================= -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="logo-book" viewBox="0 0 64 64">
+        <g fill="none" stroke="#E4C16C" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 21.5c-3.4-2.6-7.6-3.6-12-3.2-1.1.1-2 .9-2 2v21.4c0 1.3 1.1 2.3 2.4 2.2 4-.2 7.9.7 11.6 3.1 3.7-2.4 7.6-3.3 11.6-3.1 1.3.1 2.4-.9 2.4-2.2V20.3c0-1.1-.9-1.9-2-2-4.4-.4-8.6.6-12 3.2z" stroke-width="1.9"/>
+          <path d="M32 21.5V47" stroke-width="1.6"/>
+        </g>
+        <g stroke="#F3E3B5" stroke-width="1.5" stroke-linecap="round" opacity=".9">
+          <path d="M23 27.5h5M23 32h5M23 36.5h5"/>
+          <path d="M36 27.5h5M36 32h5M36 36.5h5"/>
+        </g>
+      </symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></symbol>
+      <symbol id="icon-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></symbol>
+      <symbol id="icon-cancel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></symbol>
+      <symbol id="icon-theme" viewBox="0 0 24 24"><path fill="currentColor" d="M12.1 2a9 9 0 0 0-6.36 15.38A9 9 0 0 0 18.2 5.87 9 9 0 0 0 12.1 2zm-.1 2a7 7 0 0 1 7 7h-7z"/><path fill="currentColor" d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zm0-2a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></symbol>
+      <symbol id="icon-info" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4.3a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zM13.5 18h-3v-1.5h.75V11h-.75V9.5h2.25v7h.75z"/></symbol>
+      <symbol id="icon-book" viewBox="0 0 24 24"><path fill="currentColor" d="M21 4.5c-2.3-.6-4.7-.5-7 .4V21c2.3-.9 4.7-1 7-.4V4.5zM3 4.5v16c2.3-.6 4.7-.5 7 .4V4.9c-2.3-.9-4.7-1-7-.4z"/></symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24"><path fill="currentColor" d="M3 20h18v2H3zM5 10h3v8H5zm5.5-6h3v14h-3zM16 13h3v5h-3z"/></symbol>
+      <symbol id="icon-shuffle" viewBox="0 0 24 24"><path fill="currentColor" d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></symbol>
+      <symbol id="icon-check-list" viewBox="0 0 24 24"><path fill="currentColor" d="M10 19h12v-2H10v2zm0-6h12v-2H10v2zm0-8v2h12V5H10zM6 19h2v-2H6v2zm0-6h2v-2H6v2zm0-8v2h2V5H6z"/></symbol>
+      <symbol id="icon-trophy" viewBox="0 0 24 24"><path fill="currentColor" d="M19 5h-2V3H7v2H5a2 2 0 0 0-2 2v1a4 4 0 0 0 4 4h.55A5 5 0 0 0 11 15.5V18H8v3h8v-3h-3v-2.5a5 5 0 0 0 3.45-3.5H17a4 4 0 0 0 4-4V7a2 2 0 0 0-2-2zM7 10a2 2 0 0 1-2-2V7h2v3zm12-2a2 2 0 0 1-2 2V7h2v1z"/></symbol>
+      <symbol id="icon-bulb" viewBox="0 0 24 24"><path fill="currentColor" d="M9 21h6v-1H9v1zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"/></symbol>
+      <symbol id="icon-home" viewBox="0 0 24 24"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24"><path fill="currentColor" d="M17.65 6.35A8 8 0 1 0 19.73 14h-2.08A6 6 0 1 1 12 6a5.93 5.93 0 0 1 4.22 1.78L13 11h7V4l-2.35 2.35z"/></symbol>
+    </defs>
+  </svg>
+
+  <script src="./js/questions.js"></script>
+  <script src="./js/engine.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/effects.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

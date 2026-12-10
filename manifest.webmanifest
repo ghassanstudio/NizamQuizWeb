@@ -1,0 +1,37 @@
+{
+  "name": "اختبارات النظام المحاسبي الموحد",
+  "short_name": "اختبارات النظام",
+  "description": "100 سؤال اختيار من متعدد في النظام المحاسبي الموحد مع تصحيح فوري وشرح ومرجع لكل إجابة، ومراجعة للأخطاء وحفظ محلي للتقدم. تطوير غسان عبد الخالق.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080D1A",
+  "theme_color": "#080D1A",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
