@@ -284,7 +284,7 @@
     var outcome = Engine.selectAnswer(BANK, state.session, displayIndex);
     if (!outcome) return;
 
-    var wasCelebrating = Engine.shouldCelebrate(outcome.session);
+    var wasCelebrating = Engine.shouldCelebrate(outcome.session, outcome.record);
     state.session = outcome.session;
     persistSession();
 
