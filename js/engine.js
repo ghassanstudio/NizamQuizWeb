@@ -112,8 +112,13 @@
     return { session: next, record: record };
   }
 
-  /** هل حان وقت الاحتفال؟ كل 10 إجابات صحيحة. */
-  function shouldCelebrate(session) {
+  /**
+   * هل حان وقت الاحتفال؟ كل 10 إجابات صحيحة.
+   * [lastRecord] إجابة السؤال الأخير: إجابة خاطئة لا تُطلق احتفالاً أبداً
+   * حتى لو بقي عدد الإجابات الصحيحة من مضاعفات العشرة.
+   */
+  function shouldCelebrate(session, lastRecord) {
+    if (lastRecord && !lastRecord.correct) return false;
     var correct = session.answers.filter(function (a) {
       return a.correct;
     }).length;
